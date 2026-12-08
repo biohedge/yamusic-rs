@@ -137,6 +137,7 @@ impl Ctx {
         #[cfg(target_os = "macos")]
         crate::platform::mac::now_playing(s.track.as_ref().filter(|_| started), s.playing, s.position, s.duration);
         app.set_playing(s.playing);
+        app.set_user_paused(s.paused);
         self.platform.update_taskbar(ui.window(), started && s.track.is_some(), s.playing);
         self.update_source(&s.source);
         app.set_likes_revision(s.likes_revision);

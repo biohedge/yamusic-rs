@@ -98,7 +98,7 @@
   Microsoft Store, со своим «Радио». Вход, коллекция и настройки общие для двух оформлений.
 - Режим «Лёгкий» без анимаций для слабых компьютеров.
 
-Полный список изменений есть в [релизе оригинального проекта v1.2.0](https://github.com/SpolzerMod/yamusic-rs/releases/tag/v1.2.0).
+Полный список изменений есть в [релизе оригинального проекта v1.2.1](https://github.com/SpolzerMod/yamusic-rs/releases/tag/v1.2.1).
 
 ## Замеры
 
@@ -224,6 +224,7 @@ APK весит около 11 МБ. Играет в фоне, управляет�
 | **Windows** 10 и 11 x64 | Основная платформа [оригинального проекта](https://github.com/SpolzerMod/yamusic-rs), проверяется каждая версия. В этом форке не собирается. |
 | **Linux** x86_64 и ARM64 | Бета в [оригинальном проекте](https://github.com/SpolzerMod/yamusic-rs). |
 | **Android** 8+ ARM64 | Бета в [оригинальном проекте](https://github.com/SpolzerMod/yamusic-rs). |
+| Аврора ОС | Неофициальная сборка от [danilvoe](https://github.com/danilvoe/yamusic-rs/releases). |
 
 **Нужно ещё:**
 - аккаунт Яндекса. Без Плюса сервер отдаёт только 30-секундные отрывки;
@@ -488,11 +489,11 @@ git remote add --no-tags upstream https://github.com/SpolzerMod/yamusic-rs.git
 ```
 
 В чистой ветке `main` загрузите конкретный релиз и слейте его с текущим кодом. Замените
-`v1.2.0` на нужный тег. Так в истории сохраняется связь с апстримом, а локальные теги
+`v1.2.1` на нужный тег. Так в истории сохраняется связь с апстримом, а локальные теги
 остаются тегами релизов форка.
 
 ```bash
-git fetch --no-tags upstream refs/tags/v1.2.0
+git fetch --no-tags upstream refs/tags/v1.2.1
 git merge --no-ff FETCH_HEAD
 ```
 
