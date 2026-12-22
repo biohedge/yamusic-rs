@@ -100,7 +100,7 @@ impl Ctx {
             explicit: t.explicit,
             best: t.best,
             available: true,
-            artist_names: if t.artist_list.is_empty() {
+            artist_names: if t.artist_list.iter().all(|a| a.id.is_empty()) {
                 ModelRc::default()
             } else {
                 ModelRc::from(Rc::new(VecModel::from(
@@ -111,6 +111,7 @@ impl Ctx {
             num: 0,
             date: SharedString::new(),
             soon: false,
+            dl_state: 0,
         }
     }
 
@@ -230,6 +231,7 @@ pub fn run(start_hidden: bool) -> Result<(), slint::PlatformError> {
     app.set_chrome_top(if cfg!(target_os = "macos") { 24.0 } else { 0.0 });
     app.set_gpu(cfg.gpu);
     app.set_classic(cfg.skin == "classic");
+    app.set_system_frame(cfg.system_frame);
     yamusic_core::api::CLASSIC.store(cfg.skin == "classic", Ordering::Relaxed);
 
     let platform = PlatformHandles::spawn(&player, cfg.discord_enabled, cfg.discord_app_id.clone());
@@ -297,7 +299,7 @@ pub fn run(start_hidden: bool) -> Result<(), slint::PlatformError> {
 
     let _timers = shell::bind_window(&ui, &places, &player);
 
-    if !start_hidden {
+    if !start_hidden || !crate::platform::tray_active() {
         reveal(&ui);
     }
     slint::run_event_loop_until_quit()?;

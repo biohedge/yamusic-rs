@@ -71,6 +71,7 @@ impl Ctx {
         app.set_can_back(!self.st.borrow().nav.history.is_empty());
         app.set_can_forward(!self.st.borrow().nav.forward.is_empty());
         ui.global::<Theme>().set_dark(self.page_dark(page));
+        super::shell::sync_titlebar(&ui);
         match page {
             Page::List => {
                 if let Some(k) = key {
@@ -97,6 +98,8 @@ impl Ctx {
                         app.set_list_tab(0);
                         app.set_list_tabs(ModelRc::default());
                         app.set_list_about(ModelRc::default());
+                        app.set_list_downloading(false);
+                        app.set_list_download_pct(0);
                     }
                 }
                 self.refresh_list();
@@ -311,6 +314,7 @@ impl Ctx {
                     f(&app, ModelRc::default());
                 }
                 app.set_search_chart(ModelRc::default());
+                app.set_search_history_rows(ModelRc::default());
                 app.set_sr_tracks(ModelRc::default());
             }
             Page::Collection => {
