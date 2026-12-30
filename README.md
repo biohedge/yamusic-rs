@@ -168,6 +168,10 @@ Apple Silicon (M1 и новее). Автозапуск при входе вкл�
 **Обновление.** Приложение сообщает о новой версии, кнопка «Обновить» открывает страницу релиза:
 новый dmg ставится поверх старого перетаскиванием.
 
+Если в версии `1.2.2` воспроизведение само ставится на паузу примерно через полсекунды,
+установите [v1.2.2-hotfix](https://github.com/biohedge/yamusic-rs/releases/tag/v1.2.2-hotfix)
+вручную. Встроенная проверка обновлений сравнивает только числовую часть версии.
+
 **Удаление.** Удалите `Яндекс Музыка RS.app` из «Программ» и папку
 `~/Library/Application Support/yamusic-rs`.
 
@@ -549,6 +553,8 @@ This fork ships macOS builds only.
   `Яндекс Музыка RS.app` into Applications. The bundle runs on Apple Silicon. It is
   unsigned, so the first launch needs right click → Open. There is no tray icon; launch at login
   can be turned on in settings (LaunchAgent). Sign in with the code shown at [ya.ru/device](https://ya.ru/device).
+  If playback pauses by itself after about half a second on `1.2.2`, install
+  [v1.2.2-hotfix](https://github.com/biohedge/yamusic-rs/releases/tag/v1.2.2-hotfix) manually.
 - **Windows and Linux:** published by the [original project](https://github.com/SpolzerMod/yamusic-rs):
   `yamusic-rs.exe` for Windows, `.deb` / `.rpm` / AppImage for Linux (beta).
 - **Android (beta):** `yamusic-rs-arm64-v8a.apk` for Android 8+ from the

@@ -6941,7 +6941,7 @@ dependencies = [
 
 [[package]]
 name = "yamusic-rs"
-version = "1.2.2"
+version = "1.2.2-hotfix"
 dependencies = [
  "arboard",
  "async-io",

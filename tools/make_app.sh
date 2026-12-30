@@ -15,6 +15,8 @@ fi
 #  - MACOS_TARGET=<triple> — одна кросс-арка;
 #  - иначе — нативно под хост (локальная сборка на Apple Silicon).
 VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+# В Info.plist macOS ожидает числовую версию.
+BUNDLE_VERSION=${VERSION%%-*}
 # Имя задаётся один раз в build.rs (APP_NAME): здесь только читаем, чтобы не дублировать.
 NAME=$(sed -n 's/^const APP_NAME: &str = "\(.*\)";/\1/p' build.rs)
 APP="target/$PROFILE/$NAME.app"
@@ -81,8 +83,8 @@ cat > "$APP/Contents/Info.plist" <<EOF
 	<key>CFBundleExecutable</key><string>yamusic-rs</string>
 	<key>CFBundleIdentifier</key><string>ru.spolzermod.yamusic-rs</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
-	<key>CFBundleShortVersionString</key><string>$VERSION</string>
-	<key>CFBundleVersion</key><string>$VERSION</string>
+	<key>CFBundleShortVersionString</key><string>$BUNDLE_VERSION</string>
+	<key>CFBundleVersion</key><string>$BUNDLE_VERSION</string>
 	<key>CFBundleIconFile</key><string>AppIcon</string>
 	<key>LSMinimumSystemVersion</key><string>12.0</string>
 	<key>NSHighResolutionCapable</key><true/>
